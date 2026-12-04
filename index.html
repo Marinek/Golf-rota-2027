@@ -179,6 +179,32 @@
     }
     footer .note { margin-top: 6px; font-size: .78rem; opacity: .8; }
 
+    .map {
+      margin: 0 auto 32px; max-width: 640px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 12px; overflow: hidden;
+    }
+    .map svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .map .sea { fill: #123f52; }
+    .map .land { fill: var(--sand); stroke: #fffaf0; stroke-width: 1; stroke-linejoin: round; }
+    .map .land.other { fill: #d9c9a3; opacity: .7; }
+    .map .border { fill: none; stroke: #a98f5d; stroke-width: 1; stroke-dasharray: 3 3; }
+    .map text { font-family: "Inter", system-ui, sans-serif; }
+    .map .country { fill: #7a6440; font-size: 22px; font-weight: 600; letter-spacing: .3em; text-anchor: middle; }
+    .map .country.small { font-size: 12px; letter-spacing: .25em; }
+    .map .sea-label { fill: rgba(255,250,240,.55); font-size: 14px; font-style: italic; }
+    .map .city { fill: #5b4a2f; }
+    .map .city-label { fill: #5b4a2f; font-size: 12px; }
+    .map .flight { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+    .map .flight-label { fill: var(--sun); font-size: 13px; font-weight: 600; }
+    .map .pin { fill: var(--terracotta); stroke: #fff; stroke-width: 2.5; }
+    .map .pulse { fill: none; stroke: var(--terracotta); stroke-width: 2; transform-origin: 145.6px 409.8px; animation: pulse 2s ease-out infinite; }
+    .map .callout { stroke: #fffaf0; stroke-width: 1.5; }
+    .map .rota-label { fill: #fffaf0; font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 800; }
+    .map .rota-sub { fill: rgba(255,250,240,.75); font-size: 12px; }
+    .map figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+    @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+
     @media (max-width: 640px) {
       .wrap { padding-top: 32px; }
       .countdown { gap: 8px; }
@@ -189,6 +215,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .fill, .ball { transition: none; }
+      .map .pulse { animation: none; }
     }
   </style>
 </head>
@@ -238,6 +265,39 @@
 
     <section>
       <h2>Das Ziel</h2>
+      <figure class="map">
+        <svg viewBox="0 0 580 515" role="img" aria-labelledby="map-title">
+          <title id="map-title">Karte der Iberischen Halbinsel mit Rota an der Atlantikküste bei Cádiz</title>
+          <rect width="580" height="515" class="sea"/>
+          <path d="M132.0,514.8 L153.6,483.6 L163.2,452.9 L168.0,453.4 L186.0,447.2 L188.0,462.8 L224.0,483.6 L244.0,481.0 L281.2,471.1 L284.0,485.2 L328.0,488.8 L374.4,455.0 L403.6,445.6 L452.0,416.0 L520.0,400.4 L580.0,395.2 L580.0,514.8 Z" class="land other"/>
+          <path d="M351.2,0.0 L342.0,31.2 L337.6,53.0 L320.8,61.4 L282.8,62.4 L248.0,54.1 L208.0,56.2 L173.6,49.4 L166.0,43.7 L118.4,48.9 L92.4,36.9 L85.2,38.0 L64.0,58.8 L40.0,67.6 L28.0,83.2 L44.0,104.0 L48.0,119.6 L45.2,136.8 L52.8,174.2 L50.0,200.7 L44.0,226.2 L36.0,254.8 L24.0,267.3 L20.0,297.4 L32.0,302.6 L31.6,316.2 L48.0,317.2 L45.2,340.6 L48.0,369.2 L40.4,389.0 L53.2,384.8 L82.8,390.0 L104.0,381.2 L122.0,379.6 L140.0,392.6 L145.6,401.4 L143.2,408.2 L148.0,414.4 L154.0,426.4 L158.8,432.6 L176.0,442.0 L186.0,435.2 L204.0,416.0 L223.2,404.6 L259.2,404.6 L301.6,398.8 L312.4,404.6 L334.0,371.8 L360.8,358.8 L372.4,357.2 L380.8,320.3 L409.2,300.0 L387.2,261.6 L398.8,235.0 L420.0,213.2 L434.8,197.6 L450.0,176.3 L486.8,162.2 L528.0,135.2 L532.8,113.4 L522.0,93.6 L524.0,70.2 L556.0,49.4 L580.0,54.6 L580.0,0.0 Z" class="land"/>
+          <path d="M488,240 C500,236 516,242 536,252 C540,258 530,268 514,266 C500,262 490,256 488,240 Z" class="land"/>
+          <ellipse cx="564" cy="236" rx="13" ry="6" class="land"/>
+          <ellipse cx="456" cy="287" rx="10" ry="7" class="land"/>
+          <path d="M45.2,136.8 L72.0,124.8 L136.0,132.6 L152.0,150.8 L124.0,182.0 L128.0,218.4 L120.0,251.2 L100.0,254.8 L120.0,286.0 L108.0,317.2 L122.0,327.6 L104.0,358.8 L104.0,381.2" class="border"/>
+          <path d="M328.8,59.3 L352.0,75.4 L400.0,93.6 L456.0,98.8 L480.0,109.2 L526.8,107.6" class="border"/>
+          <text x="228" y="262" class="country">SPANIEN</text>
+          <text x="78" y="232" class="country small" transform="rotate(-80 78 232)">PORTUGAL</text>
+          <text x="440" y="34" class="country small">FRANKREICH</text>
+          <text x="300" y="505" class="country small">MAROKKO</text>
+          <text x="16" y="503" class="sea-label">Atlantik</text>
+          <text x="430" y="372" class="sea-label">Mittelmeer</text>
+          <circle cx="252" cy="212" r="3.5" class="city"/>
+          <text x="260" y="208" class="city-label">Madrid</text>
+          <circle cx="160.8" cy="369.7" r="3" class="city"/>
+          <text x="168" y="366" class="city-label">Sevilla</text>
+          <circle cx="34.4" cy="300.6" r="3" class="city"/>
+          <text x="40" y="292" class="city-label">Lissabon</text>
+          <path d="M590,30 C470,100 230,170 150,402" class="flight"/>
+          <text x="568" y="20" class="flight-label" text-anchor="end">✈ aus Deutschland</text>
+          <circle cx="145.6" cy="409.8" r="8" class="pulse"/>
+          <circle cx="145.6" cy="409.8" r="6" class="pin"/>
+          <line x1="139" y1="414" x2="104" y2="440" class="callout"/>
+          <text x="98" y="456" class="rota-label" text-anchor="end">Rota</text>
+          <text x="98" y="472" class="rota-sub" text-anchor="end">Bucht von Cádiz</text>
+        </svg>
+        <figcaption>36,6° N · 6,4° W – an der Bucht von Cádiz, gut 100 km südwestlich von Sevilla.</figcaption>
+      </figure>
       <div class="facts">
         <div class="fact"><div class="icon">📍</div><div class="value">Rota, Cádiz</div><div class="desc">Atlantikküste Andalusiens</div></div>
         <div class="fact"><div class="icon">🏌️</div><div class="value">Trainingsreise</div><div class="desc">Schwung schärfen, Runden spielen</div></div>
