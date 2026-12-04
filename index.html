@@ -3,427 +3,601 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golf Rota 2027</title>
-  <meta name="description" content="Countdown zur Golf-Trainingsreise nach Rota, Spanien – März 2027">
-  <meta name="theme-color" content="#0f3d2e">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>">
+  <title>Rota 2027</title>
+  <meta name="description" content="Golf-Trainingsreise nach Rota, Costa de la Luz – 6. bis 20. März 2027. Zwei Flights, ein Countdown.">
+  <meta name="theme-color" content="#f1e8d6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d99a2b'/%3E%3Cpath d='M12 25V7l10 4-10 4' fill='none' stroke='%231c2723' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green-900: #0b2e22;
-      --green-800: #0f3d2e;
-      --green-600: #1d6b4f;
-      --sand: #f3e6c8;
-      --sun: #f2a93b;
-      --terracotta: #c8553d;
-      --white: #fffaf0;
-      --muted: rgba(255, 250, 240, .72);
-      --card: rgba(255, 250, 240, .08);
-      --card-border: rgba(255, 250, 240, .16);
+      --paper: #f1e8d6;
+      --paper-2: #e9dcc0;
+      --paper-3: #fbf6ea;
+      --ink: #1c2723;
+      --ink-soft: #4b544c;
+      --fairway: #2f6b46;
+      --fairway-2: #3b7d53;
+      --ochre: #d99a2b;
+      --almagra: #b13d26;
+      --sea: #1f4b62;
+      --azul: #23508a;
+      --line: rgba(28, 39, 35, .22);
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --sans: "Archivo", "Arial Narrow", system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { min-height: 100%; background: var(--green-900); }
-    body { min-height: 100vh; }
+    html { background: var(--paper); }
     body {
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 85% -10%, rgba(242, 169, 59, .55) 0, rgba(242, 169, 59, 0) 40%),
-        radial-gradient(circle at 0% 100%, rgba(200, 85, 61, .35) 0, rgba(200, 85, 61, 0) 45%),
-        linear-gradient(160deg, var(--green-800) 0%, var(--green-900) 100%);
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+    /* Papierkorn */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      opacity: .32; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .mono { font-family: var(--mono); }
 
-    header { text-align: center; }
-    .eyebrow {
-      display: inline-flex; gap: .5em; align-items: center;
-      font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--sun);
-      padding: .4em 1em; border: 1px solid rgba(242, 169, 59, .4); border-radius: 999px;
+    /* ---------- Kopfzeile ---------- */
+    .topbar {
+      font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      border-bottom: 1.5px solid var(--ink);
     }
+    .topbar .wrap { white-space: nowrap; display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 10px; }
+    .topbar span:nth-child(2) { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 40px 0 28px; overflow: hidden; }
+    .sun {
+      position: absolute; z-index: 0;
+      width: min(78vw, 600px); aspect-ratio: 1; right: -6vw; top: 24px;
+      border-radius: 50%; background: var(--ochre);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0 56%, transparent 56% 60%, #000 60% 67%, transparent 67% 72%, #000 72% 78%, transparent 78% 84%, #000 84% 89%, transparent 89%);
+              mask-image: linear-gradient(to bottom, #000 0 56%, transparent 56% 60%, #000 60% 67%, transparent 67% 72%, #000 72% 78%, transparent 78% 84%, #000 84% 89%, transparent 89%);
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .kicker {
+      font-family: var(--mono); font-size: .8rem; letter-spacing: .06em;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .kicker::before { content: ""; width: 36px; height: 1.5px; background: var(--ink); }
     h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2.6rem, 9vw, 5.5rem);
-      line-height: 1;
-      margin: 24px 0 12px;
-      letter-spacing: -.02em;
+      font-family: var(--sans);
+      font-stretch: 62%; font-weight: 900;
+      font-size: clamp(8rem, 44vw, 22rem);
+      line-height: .78; letter-spacing: -.01em;
+      margin: 18px 0 0 -.04em;
+      display: flex; align-items: baseline;
     }
-    h1 .accent { color: var(--sun); }
-    .subtitle { color: var(--muted); font-size: clamp(1rem, 2.6vw, 1.2rem); }
+    h1 .ball { height: .86em; width: auto; margin: 0 .02em; transform: translateY(.1em); overflow: visible; }
+    .hero-foot {
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: end;
+      margin-top: 22px; padding-top: 18px; border-top: 1.5px solid var(--ink);
+    }
+    .claim {
+      font-stretch: 75%; font-weight: 700; font-size: clamp(1.35rem, 4.6vw, 2.1rem); line-height: 1.08;
+      max-width: 22ch;
+    }
+    .claim em { font-style: normal; color: var(--almagra); }
+    .stamp {
+      position: absolute; right: 16px; bottom: -6px; width: 128px; height: 128px;
+      color: var(--almagra); transform: rotate(-14deg); opacity: .9;
+    }
+    .stamp text { font-family: var(--mono); font-size: 10.4px; letter-spacing: .14em; font-weight: 600; fill: currentColor; }
+    .stamp .yr { font-family: var(--sans); font-stretch: 62%; font-size: 34px; font-weight: 900; letter-spacing: 0; }
 
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 48px auto 16px;
-      max-width: 720px;
-    }
-    .unit {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 20px 8px 16px;
-      text-align: center;
-      backdrop-filter: blur(6px);
-    }
-    .num {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 8vw, 4rem);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
+    /* ---------- Countdown ---------- */
+    .count { padding-top: 56px; padding-bottom: 24px; }
     .label {
-      margin-top: 8px;
-      font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--muted);
+      font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-soft);
     }
-    .departure { text-align: center; color: var(--muted); font-size: .95rem; }
-    .departure strong { color: var(--white); }
+    .count-grid { display: grid; grid-template-columns: 1fr; gap: 8px 40px; align-items: end; margin-top: 8px; }
+    .days { display: flex; align-items: baseline; gap: 12px; }
+    .days b {
+      font-stretch: 62%; font-weight: 900; font-size: clamp(7rem, 34vw, 15rem); line-height: .8;
+      font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+    }
+    .days span { font-stretch: 75%; font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.6rem); }
+    .clock { font-family: var(--mono); font-size: clamp(1.1rem, 3.6vw, 1.6rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .clock i { font-style: normal; color: var(--ink-soft); font-size: .7em; margin: 0 .5em 0 .1em; }
+    .count-text { font-size: 1.05rem; max-width: 36ch; margin-top: 10px; }
+    .count-text b { font-weight: 700; }
 
-    .arrived {
-      display: none;
-      text-align: center;
-      margin: 48px auto 16px;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      color: var(--sun);
-    }
-    body.is-live .countdown, body.is-live .departure { display: none; }
-    body.is-live .arrived { display: block; }
+    .live { display: none; font-stretch: 62%; font-weight: 900; font-size: clamp(4rem, 16vw, 9rem); line-height: .9; color: var(--almagra); }
+    body.is-live .count-grid { display: none; }
+    body.is-live .live { display: block; }
 
-    .progress {
-      max-width: 720px; margin: 28px auto 0;
+    /* Fairway als Fortschritt */
+    .hole { margin-top: 44px; }
+    .fairway {
+      position: relative; height: 54px; margin: 30px 34px 0 26px;
+      border-radius: 27px 50px 50px 27px;
+      background:
+        repeating-linear-gradient(90deg, var(--fairway) 0 38px, var(--fairway-2) 38px 76px);
+      border: 1.5px solid var(--ink);
     }
-    .track {
-      position: relative; height: 10px; border-radius: 999px;
-      background: rgba(255, 250, 240, .12);
+    .tee {
+      position: absolute; left: -26px; top: 50%; width: 22px; height: 30px; margin-top: -15px;
+      background: var(--fairway-2); border: 1.5px solid var(--ink); border-radius: 4px;
     }
-    .fill {
-      position: absolute; inset: 0 auto 0 0; width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--sand), var(--sun));
-      transition: width .6s ease;
+    .green {
+      position: absolute; right: -34px; top: 50%; width: 78px; height: 78px; margin-top: -39px;
+      border-radius: 50%; background: #4f9466; border: 1.5px solid var(--ink);
     }
-    .ball {
-      position: absolute; top: 50%; left: 0%;
-      width: 22px; height: 22px; margin: -11px 0 0 -11px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff 0, #e9e4d8 70%);
-      box-shadow: 0 2px 6px rgba(0,0,0,.35);
-      transition: left .6s ease;
+    .green svg { position: absolute; left: 34px; top: -14px; width: 26px; height: 46px; overflow: visible; }
+    .gball {
+      position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+      border-radius: 50%; background: var(--paper-3); border: 1.5px solid var(--ink);
+      transition: left .8s cubic-bezier(.2,.7,.2,1);
     }
-    .flag { position: absolute; right: -4px; top: -30px; font-size: 1.4rem; }
-    .progress-meta {
-      display: flex; justify-content: space-between; margin-top: 10px;
-      font-size: .8rem; color: var(--muted);
+    .gball::after {
+      content: attr(data-label); position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      font-family: var(--mono); font-size: .7rem; white-space: nowrap;
+      background: var(--ink); color: var(--paper); padding: 2px 6px;
     }
+    .marks { display: flex; justify-content: space-between; margin-top: 30px; }
+    .marks span:last-child { text-align: right; }
+    .marks em { font-style: normal; }
 
-    section { margin-top: 72px; }
+    /* ---------- Azulejo-Band ---------- */
+    .tiles { height: 56px; margin: 64px 0; border-block: 1.5px solid var(--ink); }
+    .tiles svg { display: block; width: 100%; height: 100%; }
+
+    /* ---------- Sektionen ---------- */
+    section.block { padding-top: 8px; padding-bottom: 8px; }
+    .head { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; margin-bottom: 28px; }
+    .head .num { font-family: var(--mono); font-size: .8rem; }
     h2 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      margin-bottom: 20px;
-      text-align: center;
+      font-stretch: 62%; font-weight: 900; text-transform: uppercase;
+      font-size: clamp(2.8rem, 10vw, 5.6rem); line-height: .86; letter-spacing: -.005em;
+    }
+    .head p { grid-column: 2; max-width: 52ch; color: var(--ink-soft); }
+
+    /* ---------- Flights als Boarding-Pass ---------- */
+    .flights { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .pass {
+      --accent: var(--ochre);
+      --stub: 96px; position: relative; display: grid; grid-template-columns: var(--stub) 1fr;
+      background: var(--paper-3); border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .pass.two { --accent: var(--almagra); }
+    .stub {
+      background: var(--accent); border-right: 2px dashed var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      padding: 14px 6px;
+    }
+    .stub .label { color: var(--ink); writing-mode: vertical-rl; transform: rotate(180deg); }
+    .stub b { font-stretch: 62%; font-weight: 900; font-size: 5.2rem; line-height: .8; }
+    .pass.two .stub { color: var(--paper-3); }
+    .pass.two .stub .label { color: var(--paper-3); }
+    .pass::before, .pass::after {
+      content: ""; position: absolute; left: calc(var(--stub) - 10px); width: 20px; height: 20px; border-radius: 50%;
+      background: var(--paper); border: 1.5px solid var(--ink);
+    }
+    .pass::before { top: -11px; clip-path: inset(50% 0 0 0); }
+    .pass::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
+    .pass-body { padding: 18px 20px 16px; }
+    .pass-top .label { white-space: nowrap; }
+    .pass-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .pass-top h3 { font-stretch: 70%; font-weight: 800; font-size: 1.7rem; text-transform: uppercase; line-height: 1; }
+    .leg { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 16px 0 14px; }
+    .leg div:last-child { text-align: right; }
+    .leg b { display: block; font-stretch: 62%; font-weight: 900; font-size: 2.3rem; line-height: 1; }
+    .leg .plane { width: 40px; height: 20px; }
+    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px dashed var(--line); padding-top: 12px; }
+    .fields div span { display: block; font-family: var(--mono); font-size: .8rem; font-weight: 600; }
+    .barcode {
+      height: 34px; margin-top: 14px;
+      background: repeating-linear-gradient(90deg,
+        var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px,
+        var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 17px);
     }
 
-    .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .group {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .group::after {
-      content: ""; position: absolute; right: -40px; bottom: -40px;
-      width: 140px; height: 140px; border-radius: 50%;
-      background: rgba(242, 169, 59, .12);
-    }
-    .group.two::after { background: rgba(200, 85, 61, .18); }
-    .tag {
-      display: inline-block; font-size: .72rem; font-weight: 600;
-      letter-spacing: .14em; text-transform: uppercase;
-      padding: .3em .8em; border-radius: 999px;
-      background: var(--sun); color: var(--green-900);
-    }
-    .group.two .tag { background: var(--terracotta); color: var(--white); }
-    .group h3 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.5rem; margin: 14px 0 4px;
-    }
-    .group .dates { color: var(--muted); }
-    .group .mini {
-      margin-top: 16px; font-weight: 600; font-variant-numeric: tabular-nums;
-      position: relative; z-index: 1;
-    }
+    /* ---------- Ziel ---------- */
+    .where { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    .where p.lede { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.4; max-width: 34ch; }
+    .where p.lede + p { margin-top: 14px; max-width: 46ch; color: var(--ink-soft); }
+    dl.data { margin-top: 28px; border-top: 1.5px solid var(--ink); }
+    dl.data div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    dl.data dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+    dl.data dd { font-weight: 600; }
 
-    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .fact {
-      text-align: center; padding: 20px 12px;
-      border-top: 2px solid rgba(242, 169, 59, .5);
-    }
-    .fact .icon { font-size: 1.8rem; }
-    .fact .value { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; margin-top: 6px; }
-    .fact .desc { color: var(--muted); font-size: .9rem; }
+    /* ---------- Karten ---------- */
+    .map { border: 1.5px solid var(--ink); background: var(--paper-3); padding: 8px; box-shadow: 6px 6px 0 var(--ink); }
+    .map svg { display: block; width: 100%; height: auto; }
+    .map figcaption { font-family: var(--mono); font-size: .72rem; color: var(--ink-soft); padding: 8px 4px 2px; display: flex; justify-content: space-between; gap: 12px; }
+    .map .sea { fill: var(--sea); }
+    .map .wave { fill: none; stroke: rgba(255,255,255,.13); stroke-width: 1; }
+    .map .hatch { stroke: rgba(28,39,35,.28); stroke-width: 1.2; }
+    .map .land { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+    .map .land.other { fill: #ddd0b2; }
+    .map .border { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+    .map text { font-family: var(--sans); }
+    .map .country { fill: var(--ink); font-stretch: 62%; font-size: 30px; font-weight: 900; letter-spacing: .12em; text-anchor: middle; opacity: .85; }
+    .map .country.sm { font-size: 13px; font-weight: 700; letter-spacing: .3em; opacity: .7; }
+    .map .sea-label { fill: rgba(251,246,234,.75); font-family: var(--mono); font-size: 13px; font-style: italic; }
+    .map .sea-label.sm { font-size: 11px; }
+    .map .city { fill: var(--ink); }
+    .map .city-label { fill: var(--ink); font-family: var(--mono); font-size: 11.5px; }
+    .map .city-label.on-sea { fill: var(--paper-3); }
+    .map .route { fill: none; stroke: var(--almagra); stroke-width: 2.2; stroke-dasharray: 7 6; }
+    .map .route-label { fill: var(--almagra); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+    .map .target { fill: none; stroke: var(--almagra); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .map .pin { fill: var(--almagra); stroke: var(--paper-3); stroke-width: 2.5; }
+    .map .rota-label { fill: var(--paper-3); font-stretch: 62%; font-size: 30px; font-weight: 900; letter-spacing: .04em; }
+    .map .flag line { stroke: var(--ink); stroke-width: 2; }
+    .map .flag path { fill: var(--almagra); stroke: var(--ink); stroke-width: 1; }
+    .map .flag .cup { fill: var(--ink); }
+    .map .flag text { fill: var(--paper-3); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+    .map .scale line { stroke: var(--ink); stroke-width: 2; }
+    .map .scale text { fill: var(--ink); font-family: var(--mono); font-size: 11px; }
 
-    footer {
-      margin-top: 72px; text-align: center; color: var(--muted); font-size: .85rem;
+    /* ---------- Scorecard ---------- */
+    .courses { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .scorecard { border: 1.5px solid var(--ink); background: var(--paper-3); box-shadow: 6px 6px 0 var(--ink); }
+    .scorecard header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      background: var(--fairway); color: var(--paper-3); padding: 10px 14px;
+      border-bottom: 1.5px solid var(--ink);
     }
-    footer .note { margin-top: 6px; font-size: .78rem; opacity: .8; }
+    .scorecard header b { font-stretch: 62%; font-weight: 900; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .02em; }
+    .scorecard header .label { color: rgba(251,246,234,.8); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: middle; }
+    th { font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); background: var(--paper-2); }
+    th + th, td + td { border-left: 1px solid var(--line); }
+    td.no { width: 44px; text-align: center; font-stretch: 62%; font-weight: 900; font-size: 1.6rem; color: var(--almagra); }
+    td strong { display: block; font-weight: 700; line-height: 1.2; }
+    td span { font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); }
+    td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.num { font-weight: 600; }
+    tfoot td { background: var(--paper-2); border-bottom: 0; font-family: var(--mono); font-size: .8rem; }
+    tfoot td.num { font-size: .95rem; }
+    .fine { font-family: var(--mono); font-size: .72rem; color: var(--ink-soft); margin-top: 14px; max-width: 60ch; }
 
-    .map {
-      margin: 0 auto 32px; max-width: 640px;
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 12px; overflow: hidden;
+    /* ---------- Laufband ---------- */
+    .ticker {
+      margin-top: 80px; background: var(--ink); color: var(--paper);
+      border-block: 1.5px solid var(--ink); overflow: hidden; white-space: nowrap;
     }
-    .map svg { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .map .sea { fill: #123f52; }
-    .map .land { fill: var(--sand); stroke: #fffaf0; stroke-width: 1; stroke-linejoin: round; }
-    .map .land.other { fill: #d9c9a3; opacity: .7; }
-    .map .border { fill: none; stroke: #a98f5d; stroke-width: 1; stroke-dasharray: 3 3; }
-    .map text { font-family: "Inter", system-ui, sans-serif; }
-    .map .country { fill: #7a6440; font-size: 22px; font-weight: 600; letter-spacing: .3em; text-anchor: middle; }
-    .map .country.small { font-size: 12px; letter-spacing: .25em; }
-    .map .sea-label { fill: rgba(255,250,240,.55); font-size: 14px; font-style: italic; }
-    .map .city { fill: #5b4a2f; }
-    .map .city-label { fill: #5b4a2f; font-size: 12px; }
-    .map .flight { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
-    .map .flight-label { fill: var(--sun); font-size: 13px; font-weight: 600; }
-    .map .pin { fill: var(--terracotta); stroke: #fff; stroke-width: 2.5; }
-    .map .pulse { fill: none; stroke: var(--terracotta); stroke-width: 2; transform-origin: 145.6px 409.8px; transform-box: view-box; animation: pulse 2s ease-out infinite; }
-    .map .callout { stroke: #fffaf0; stroke-width: 1.5; }
-    .map .rota-label { fill: #fffaf0; font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 800; }
-    .map .rota-sub { fill: rgba(255,250,240,.75); font-size: 12px; }
-    .map figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 10px; }
-    @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+    .ticker div { display: inline-block; padding: 14px 0; animation: run 38s linear infinite; }
+    .ticker span { font-stretch: 62%; font-weight: 900; font-size: 2rem; text-transform: uppercase; letter-spacing: .02em; margin-right: 26px; }
+    .ticker span.o { color: var(--ochre); }
+    @keyframes run { to { transform: translateX(-50%); } }
 
-    .golf { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
-    .golf .map { margin: 0; }
-    .map .sea-label.small { font-size: 12px; }
-    .map .city-label.on-sea { fill: #fffaf0; }
-    .map .course circle { fill: var(--green-600); stroke: #fffaf0; stroke-width: 2.5; }
-    .map .course text { fill: #fffaf0; font-size: 13px; font-weight: 700; }
-    .map .scale line { stroke: #5b4a2f; stroke-width: 3; }
-    .map .scale text { fill: #5b4a2f; font-size: 12px; }
-    .map.detail .rota-label { font-size: 22px; }
-    .courses { list-style: none; display: grid; gap: 10px; }
-    .courses li {
-      display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 12px 16px;
-    }
-    .courses .no {
-      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--green-600); border: 2px solid var(--white); font-weight: 700; font-size: .85rem;
-    }
-    .courses strong { display: block; font-weight: 600; }
-    .courses div span { color: var(--muted); font-size: .85rem; }
-    .courses em { font-style: normal; color: var(--sun); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    footer { background: var(--ink); color: var(--paper); padding: 40px 0 48px; }
+    footer .big { font-stretch: 62%; font-weight: 900; font-size: clamp(4.5rem, 22vw, 12rem); line-height: .8; color: var(--ochre); }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 22px; font-family: var(--mono); font-size: .75rem; color: rgba(241,232,214,.7); }
 
-    @media (max-width: 640px) {
-      .wrap { padding-top: 32px; }
-      .countdown { gap: 8px; }
-      .unit { border-radius: 14px; padding: 14px 4px 12px; }
-      .label { font-size: .62rem; letter-spacing: .08em; }
-      .groups { grid-template-columns: 1fr; }
-      .facts { grid-template-columns: 1fr; gap: 0; }
-      .golf { grid-template-columns: 1fr; }
+    /* ---------- Breiter ---------- */
+    @media (min-width: 720px) {
+      .topbar span:nth-child(2) { display: inline; }
+      .hero { padding-top: 56px; }
+      .sun { right: 2vw; top: 40px; }
+      .hero-foot { grid-template-columns: 1fr auto; }
+      .stamp { position: static; width: 150px; height: 150px; margin: -60px 20px -10px 0; }
+      .count-grid { grid-template-columns: auto 1fr; }
+      .flights { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .where { grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+      .courses { grid-template-columns: 1.05fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 719px) {
+      .topbar { font-size: .62rem; }
+      .hero-foot { padding-right: 132px; }
+      .stamp { width: 112px; height: 112px; right: 12px; bottom: 0; }
+      .marks em { display: none; }
+      .pass { --stub: 70px; }
+      .stub b { font-size: 4rem; }
+      .pass-body { padding: 16px 16px 14px; }
+      .fields { grid-template-columns: 1fr 1fr; }
+      .fields div:last-child { display: none; }
+      .head { grid-template-columns: 1fr; }
+      .head p { grid-column: 1; }
+      th.hide, td.hide { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .fill, .ball { transition: none; }
-      .map .pulse { animation: none; }
+      .ticker div { animation: none; }
+      .gball { transition: none; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <span class="eyebrow">⛳ Golf-Trainingsreise 2027</span>
-      <h1>Rota <span class="accent">ruft.</span></h1>
-      <p class="subtitle">Andalusien · Costa de la Luz · Spanien</p>
-    </header>
-
-    <div class="countdown" id="countdown" aria-live="polite">
-      <div class="unit"><div class="num" id="d">–</div><div class="label">Tage</div></div>
-      <div class="unit"><div class="num" id="h">–</div><div class="label">Stunden</div></div>
-      <div class="unit"><div class="num" id="m">–</div><div class="label">Minuten</div></div>
-      <div class="unit"><div class="num" id="s">–</div><div class="label">Sekunden</div></div>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Golf-Trainingsreise · MMXXVII</span>
+      <span>Costa de la Luz · Provincia de Cádiz</span>
+      <span>36°37′ N &nbsp;6°21′ W</span>
     </div>
-    <p class="departure">Abreise <strong>Samstag, 6. März 2027</strong> · ca. 15:00 Uhr <span style="opacity:.7">(vorläufig)</span></p>
-    <p class="arrived" id="arrived">¡Vamos! Wir sind unterwegs nach Rota ☀️</p>
+  </div>
 
-    <div class="progress" aria-hidden="true">
-      <div class="track">
-        <div class="fill" id="fill"></div>
-        <div class="ball" id="ball"></div>
-        <span class="flag">⛳</span>
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Zwei Wochen Range, Rasen &amp; Atlantik</p>
+      <h1 aria-label="Rota">R<svg class="ball" viewBox="0 0 100 140" aria-hidden="true">
+          <defs>
+            <pattern id="dimples" width="11" height="9.5" patternUnits="userSpaceOnUse">
+              <circle cx="2.75" cy="2.4" r="2.1" fill="rgba(28,39,35,.2)"/><circle cx="8.25" cy="7.1" r="2.1" fill="rgba(28,39,35,.2)"/>
+            </pattern>
+            <radialGradient id="shade" cx="35%" cy="30%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient>
+            <clipPath id="ballclip"><circle cx="50" cy="48" r="45"/></clipPath>
+          </defs>
+          <path d="M30,96 L70,96 L58,108 L55,140 L45,140 L42,108 Z" fill="#c9a86a" stroke="#1c2723" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="48" r="45" fill="#fbf6ea"/>
+          <rect x="0" y="0" width="100" height="100" fill="url(#dimples)" clip-path="url(#ballclip)"/>
+          <circle cx="50" cy="48" r="45" fill="url(#shade)"/>
+          <circle cx="50" cy="48" r="45" fill="none" stroke="#1c2723" stroke-width="5"/>
+        </svg>TA</h1>
+      <div class="hero-foot">
+        <p class="claim">Sechs Plätze, zwei Flights, <em>null Ausreden.</em> 6.–20. März 2027.</p>
+        <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
+          <defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+          <circle cx="75" cy="75" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="75" cy="75" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text><textPath href="#circ">TRAININGSREISE · OHNE NAMEN · MIT HANDICAP ·</textPath></text>
+          <text x="75" y="88" text-anchor="middle" class="yr">2027</text>
+        </svg>
       </div>
-      <div class="progress-meta"><span>Tee</span><span id="pct">0 %</span><span>Grün</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="count wrap" aria-live="polite">
+      <p class="label">Bis zum ersten Abschlag</p>
+      <div class="count-grid">
+        <div class="days"><b id="d">–</b><span id="dl">Tage</span></div>
+        <div>
+          <p class="clock"><span id="h">00</span><i>Std</i><span id="m">00</span><i>Min</i><span id="s">00</span><i>Sek</i></p>
+          <p class="count-text">Abflug <b>Samstag, 6. März 2027</b>, gegen 15 Uhr – die Uhrzeit ist noch nicht fix.</p>
+        </div>
+      </div>
+      <p class="live">¡Vamos! Wir sind weg.</p>
+
+      <div class="hole" aria-hidden="true">
+        <div class="fairway">
+          <span class="tee"></span>
+          <span class="gball" id="gball" data-label="heute"></span>
+          <span class="green"><svg viewBox="0 0 26 46"><line x1="2" y1="2" x2="2" y2="44" stroke="#1c2723" stroke-width="2.5"/><path d="M2,2 L24,8 L2,14 Z" fill="#b13d26" stroke="#1c2723" stroke-width="1.2"/></svg></span>
+        </div>
+        <div class="marks label"><span>Tee<em> · 21.11.26</em></span><span id="pct">0 % gespielt</span><span>Grün<em> · 06.03.27</em></span></div>
+      </div>
+    </section>
+
+    <div class="tiles" aria-hidden="true">
+      <svg>
+        <defs>
+          <pattern id="azulejo" width="56" height="56" patternUnits="userSpaceOnUse">
+            <rect width="56" height="56" fill="#fbf6ea"/>
+            <path d="M0,0 h14 a14,14 0 0 1 -14,14 Z M56,0 v14 a14,14 0 0 1 -14,-14 Z M0,56 v-14 a14,14 0 0 1 14,14 Z M56,56 h-14 a14,14 0 0 1 14,-14 Z" fill="#d99a2b"/>
+            <rect x="16" y="16" width="24" height="24" fill="#23508a"/>
+            <rect x="16" y="16" width="24" height="24" fill="#23508a" transform="rotate(45 28 28)"/>
+            <circle cx="28" cy="28" r="7" fill="#fbf6ea"/>
+            <circle cx="28" cy="28" r="3.2" fill="#b13d26"/>
+            <path d="M28,0 v6 M28,50 v6 M0,28 h6 M50,28 h6" stroke="#23508a" stroke-width="2"/>
+            <rect width="56" height="56" fill="none" stroke="rgba(28,39,35,.25)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#azulejo)"/>
+      </svg>
     </div>
 
-    <section>
-      <h2>Zwei Gruppen, zwei Wochen</h2>
-      <div class="groups">
-        <article class="group one">
-          <span class="tag">Woche 1</span>
-          <h3>Gruppe 1</h3>
-          <p class="dates">6. – 13. März 2027</p>
-          <p class="mini" id="g1"></p>
+    <section class="block wrap">
+      <div class="head">
+        <span class="num">01</span>
+        <h2>Zwei Flights</h2>
+        <p>Die Truppe teilt sich auf: der erste Flight spielt die erste Woche, der zweite übernimmt Samstag drauf.</p>
+      </div>
+      <div class="flights">
+        <article class="pass one">
+          <div class="stub"><span class="label">Flight</span><b>1</b></div>
+          <div class="pass-body">
+            <div class="pass-top"><h3>Woche eins</h3><span class="label" id="st1">–</span></div>
+            <div class="leg">
+              <div><span class="label">Hin</span><b>06.03.</b></div>
+              <svg class="plane" viewBox="0 0 40 20" aria-hidden="true"><path d="M0,10 H33 M27,4 L34,10 L27,16" fill="none" stroke="#1c2723" stroke-width="2"/></svg>
+              <div><span class="label">Zurück</span><b>13.03.</b></div>
+            </div>
+            <div class="fields">
+              <div><span class="label">Ziel</span><span>Rota</span></div>
+              <div><span class="label">Gepäck</span><span>Bag + Koffer</span></div>
+              <div><span class="label">Tag</span><span>Samstag</span></div>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
         </article>
-        <article class="group two">
-          <span class="tag">Woche 2</span>
-          <h3>Gruppe 2</h3>
-          <p class="dates">13. – 20. März 2027</p>
-          <p class="mini" id="g2"></p>
+        <article class="pass two">
+          <div class="stub"><span class="label">Flight</span><b>2</b></div>
+          <div class="pass-body">
+            <div class="pass-top"><h3>Woche zwei</h3><span class="label" id="st2">–</span></div>
+            <div class="leg">
+              <div><span class="label">Hin</span><b>13.03.</b></div>
+              <svg class="plane" viewBox="0 0 40 20" aria-hidden="true"><path d="M0,10 H33 M27,4 L34,10 L27,16" fill="none" stroke="#1c2723" stroke-width="2"/></svg>
+              <div><span class="label">Zurück</span><b>20.03.</b></div>
+            </div>
+            <div class="fields">
+              <div><span class="label">Ziel</span><span>Rota</span></div>
+              <div><span class="label">Gepäck</span><span>Bag + Koffer</span></div>
+              <div><span class="label">Tag</span><span>Samstag</span></div>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
         </article>
       </div>
     </section>
 
-    <section>
-      <h2>Das Ziel</h2>
-      <figure class="map">
-        <svg viewBox="0 0 580 515" role="img" aria-labelledby="map-title">
-          <title id="map-title">Karte der Iberischen Halbinsel mit Rota an der Atlantikküste bei Cádiz</title>
-          <rect width="580" height="515" class="sea"/>
-          <path d="M132.0,514.8 L153.6,483.6 L163.2,452.9 L168.0,453.4 L186.0,447.2 L188.0,462.8 L224.0,483.6 L244.0,481.0 L281.2,471.1 L284.0,485.2 L328.0,488.8 L374.4,455.0 L403.6,445.6 L452.0,416.0 L520.0,400.4 L580.0,395.2 L580.0,514.8 Z" class="land other"/>
+    <div class="tiles" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#azulejo)"/></svg></div>
+
+    <section class="block wrap">
+      <div class="head">
+        <span class="num">02</span>
+        <h2>Wo genau?</h2>
+      </div>
+      <div class="where">
+        <div>
+          <p class="lede">Ganz unten links in Spanien, am Nordzipfel der Bucht von Cádiz – zwischen Chipiona und El Puerto de Santa María.</p>
+          <p>Atlantik statt Mittelmeer heißt: Wind. Perfekt, um flache Bälle zu üben und sich hinterher über den Wind zu beschweren.</p>
+          <dl class="data">
+            <div><dt>Lage</dt><dd>36°37′ N, 6°21′ W</dd></div>
+            <div><dt>Region</dt><dd>Costa de la Luz, Andalusien</dd></div>
+            <div><dt>März</dt><dd>tagsüber um 19 °C</dd></div>
+            <div><dt>Wasser</dt><dd>Atlantik, eher frisch</dd></div>
+          </dl>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 580 515" role="img" aria-labelledby="ov-t">
+          <title id="ov-t">Karte der Iberischen Halbinsel. Rota liegt an der Atlantikküste bei Cádiz.</title>
+          <defs>
+            <pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0,5 q3.5,-3 7,0 t7,0" class="wave"/></pattern>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch"/></pattern>
+          </defs>
+          <rect width="580" height="515" class="sea"/><rect width="580" height="515" fill="url(#waves)"/>
+          <path d="M132.0,514.8 L153.6,483.6 L163.2,452.9 L168.0,453.4 L186.0,447.2 L188.0,462.8 L224.0,483.6 L244.0,481.0 L281.2,471.1 L284.0,485.2 L328.0,488.8 L374.4,455.0 L403.6,445.6 L452.0,416.0 L520.0,400.4 L580.0,395.2 L580.0,514.8 Z" class="land other"/><path d="M132.0,514.8 L153.6,483.6 L163.2,452.9 L168.0,453.4 L186.0,447.2 L188.0,462.8 L224.0,483.6 L244.0,481.0 L281.2,471.1 L284.0,485.2 L328.0,488.8 L374.4,455.0 L403.6,445.6 L452.0,416.0 L520.0,400.4 L580.0,395.2 L580.0,514.8 Z" fill="url(#hatch)"/>
           <path d="M351.2,0.0 L342.0,31.2 L337.6,53.0 L320.8,61.4 L282.8,62.4 L248.0,54.1 L208.0,56.2 L173.6,49.4 L166.0,43.7 L118.4,48.9 L92.4,36.9 L85.2,38.0 L64.0,58.8 L40.0,67.6 L28.0,83.2 L44.0,104.0 L48.0,119.6 L45.2,136.8 L52.8,174.2 L50.0,200.7 L44.0,226.2 L36.0,254.8 L24.0,267.3 L20.0,297.4 L32.0,302.6 L31.6,316.2 L48.0,317.2 L45.2,340.6 L48.0,369.2 L40.4,389.0 L53.2,384.8 L82.8,390.0 L104.0,381.2 L122.0,379.6 L140.0,392.6 L145.6,401.4 L143.2,408.2 L148.0,414.4 L154.0,426.4 L158.8,432.6 L176.0,442.0 L186.0,435.2 L204.0,416.0 L223.2,404.6 L259.2,404.6 L301.6,398.8 L312.4,404.6 L334.0,371.8 L360.8,358.8 L372.4,357.2 L380.8,320.3 L409.2,300.0 L387.2,261.6 L398.8,235.0 L420.0,213.2 L434.8,197.6 L450.0,176.3 L486.8,162.2 L528.0,135.2 L532.8,113.4 L522.0,93.6 L524.0,70.2 L556.0,49.4 L580.0,54.6 L580.0,0.0 Z" class="land"/>
           <path d="M488,240 C500,236 516,242 536,252 C540,258 530,268 514,266 C500,262 490,256 488,240 Z" class="land"/>
-          <ellipse cx="564" cy="236" rx="13" ry="6" class="land"/>
-          <ellipse cx="456" cy="287" rx="10" ry="7" class="land"/>
-          <path d="M45.2,136.8 L72.0,124.8 L136.0,132.6 L152.0,150.8 L124.0,182.0 L128.0,218.4 L120.0,251.2 L100.0,254.8 L120.0,286.0 L108.0,317.2 L122.0,327.6 L104.0,358.8 L104.0,381.2" class="border"/>
-          <path d="M328.8,59.3 L352.0,75.4 L400.0,93.6 L456.0,98.8 L480.0,109.2 L526.8,107.6" class="border"/>
-          <text x="228" y="262" class="country">SPANIEN</text>
-          <text x="78" y="232" class="country small" transform="rotate(-80 78 232)">PORTUGAL</text>
-          <text x="440" y="34" class="country small">FRANKREICH</text>
-          <text x="300" y="505" class="country small">MAROKKO</text>
-          <text x="16" y="503" class="sea-label">Atlantik</text>
-          <text x="430" y="372" class="sea-label">Mittelmeer</text>
-          <circle cx="252" cy="212" r="3.5" class="city"/>
-          <text x="260" y="208" class="city-label">Madrid</text>
-          <circle cx="160.8" cy="369.7" r="3" class="city"/>
-          <text x="168" y="366" class="city-label">Sevilla</text>
-          <circle cx="34.4" cy="300.6" r="3" class="city"/>
-          <text x="40" y="292" class="city-label">Lissabon</text>
-          <path d="M590,30 C470,100 230,170 150,402" class="flight"/>
-          <text x="568" y="20" class="flight-label" text-anchor="end">✈ aus Deutschland</text>
-          <circle cx="145.6" cy="409.8" r="8" class="pulse"/>
+          <ellipse cx="564" cy="236" rx="13" ry="6" class="land"/><ellipse cx="456" cy="287" rx="10" ry="7" class="land"/>
+          <path d="M45.2,136.8 L72.0,124.8 L136.0,132.6 L152.0,150.8 L124.0,182.0 L128.0,218.4 L120.0,251.2 L100.0,254.8 L120.0,286.0 L108.0,317.2 L122.0,327.6 L104.0,358.8 L104.0,381.2" class="border"/><path d="M328.8,59.3 L352.0,75.4 L400.0,93.6 L456.0,98.8 L480.0,109.2 L526.8,107.6" class="border"/>
+          <text x="236" y="268" class="country">ESPAÑA</text>
+          <text x="80" y="232" class="country sm" transform="rotate(-80 80 232)">PORTUGAL</text>
+          <text x="440" y="34" class="country sm">FRANCE</text>
+          <text x="300" y="503" class="country sm">MAROC</text>
+          <text x="14" y="500" class="sea-label">Atlántico</text>
+          <text x="430" y="374" class="sea-label">Mediterráneo</text>
+          <circle cx="252" cy="212" r="3.5" class="city"/><text x="260" y="208" class="city-label">Madrid</text>
+          <circle cx="160.8" cy="369.7" r="3" class="city"/><text x="168" y="366" class="city-label">Sevilla</text>
+          <circle cx="34.4" cy="300.6" r="3" class="city"/><text x="40" y="292" class="city-label">Lisboa</text>
+          <path d="M590,30 C470,100 230,170 152,400" class="route"/>
+          <text x="568" y="20" class="route-label" text-anchor="end">von daheim ↘</text>
+          <circle cx="145.6" cy="409.8" r="18" class="target"/>
           <circle cx="145.6" cy="409.8" r="6" class="pin"/>
-          <line x1="139" y1="414" x2="104" y2="440" class="callout"/>
-          <text x="98" y="456" class="rota-label" text-anchor="end">Rota</text>
-          <text x="98" y="472" class="rota-sub" text-anchor="end">Bucht von Cádiz</text>
+          <text x="96" y="452" class="rota-label" text-anchor="end">ROTA</text>
         </svg>
-        <figcaption>36,6° N · 6,4° W – an der Bucht von Cádiz, gut 100 km südwestlich von Sevilla.</figcaption>
-      </figure>
-      <div class="facts">
-        <div class="fact"><div class="icon">📍</div><div class="value">Rota, Cádiz</div><div class="desc">Atlantikküste Andalusiens</div></div>
-        <div class="fact"><div class="icon">🏌️</div><div class="value">Trainingsreise</div><div class="desc">Schwung schärfen, Runden spielen</div></div>
-        <div class="fact"><div class="icon">☀️</div><div class="value">~ 19 °C</div><div class="desc">typisches Tageshoch im März</div></div>
+          <figcaption><span>Península Ibérica</span><span>Abb. 1</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section>
-      <h2>Golfplätze in der Nähe</h2>
-      <div class="golf">
-        <figure class="map detail">
-          <svg viewBox="0 0 550 620" role="img" aria-labelledby="golf-map-title">
-            <title id="golf-map-title">Detailkarte der Bucht von Cádiz mit Rota und nummerierten Golfplätzen</title>
-            <rect width="550" height="620" class="sea"/>
-            <path d="M160.0,0.0 L140.0,18.6 L100.0,43.4 L60.0,68.2 L65.0,99.2 L85.0,130.2 L110.0,167.4 L130.0,204.6 L145.0,229.4 L170.0,231.9 L200.0,241.8 L230.0,254.2 L255.0,264.1 L275.0,279.0 L285.0,297.6 L300.0,316.2 L310.0,334.8 L330.0,353.4 L325.0,384.4 L315.0,409.2 L320.0,446.4 L310.0,483.6 L300.0,514.6 L320.0,533.2 L340.0,558.0 L370.0,595.2 L395.0,620.0 L550.0,620.0 L550.0,0.0 Z" class="land"/>
-            <path d="M195.0,326.1 L210.0,319.9 L225.0,334.8 L240.0,359.6 L260.0,384.4 L285.0,409.2 L302.0,424.1 L305.0,458.8 L295.0,489.8 L285.0,510.9 L265.0,471.2 L245.0,434.0 L225.0,396.8 L205.0,359.6 L190.0,334.8 Z" class="land"/>
-            <text x="40" y="420" class="sea-label">Atlantik</text>
-            <text x="190" y="300" class="sea-label small" text-anchor="middle">Bucht von Cádiz</text>
-          <circle cx="63.0" cy="78.1" r="3" class="city"/><text x="71.0" y="82.1" class="city-label" text-anchor="start">Chipiona</text>
+    <div class="tiles" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#azulejo)"/></svg></div>
+
+    <section class="block wrap">
+      <div class="head">
+        <span class="num">03</span>
+        <h2>Die Plätze</h2>
+        <p>Alles in Reichweite eines Mietwagens. Sortiert nach Luftlinie ab Rota.</p>
+      </div>
+      <div class="courses">
+        <div>
+          <div class="scorecard">
+            <header><b>Scorecard</b><span class="label">Bahía de Cádiz</span></header>
+            <table>
+              <thead><tr><th>Nr</th><th>Platz</th><th class="num">Loch</th><th class="num">km</th></tr></thead>
+              <tbody>
+            <tr><td class="no">1</td><td><strong>Vista Hermosa</strong><span>El Puerto de Sta. María</span></td><td class="num">9</td><td class="num">9</td></tr>
+            <tr><td class="no">2</td><td><strong>Costa Ballena Ocean Golf</strong><span>Rota</span></td><td class="num">27 + 9</td><td class="num">11</td></tr>
+            <tr><td class="no">3</td><td><strong>Villanueva Golf</strong><span>Puerto Real</span></td><td class="num">18</td><td class="num">22</td></tr>
+            <tr><td class="no">4</td><td><strong>Sherry Golf</strong><span>Jerez</span></td><td class="num">18</td><td class="num">24</td></tr>
+            <tr><td class="no">5</td><td><strong>Montecastillo</strong><span>Jerez</span></td><td class="num">18</td><td class="num">30</td></tr>
+            <tr><td class="no">6</td><td><strong>Novo Sancti Petri</strong><span>Chiclana</span></td><td class="num">36</td><td class="num">35</td></tr>
+              </tbody>
+              <tfoot><tr><td></td><td>Gesamt – reicht für zwei Wochen</td><td class="num">135</td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="fine">Lage der Plätze auf der Karte ungefähr. Lochzahlen ohne Gewähr – vor der Buchung beim Club checken.</p>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 550 620" role="img" aria-labelledby="dt-t">
+          <title id="dt-t">Detailkarte der Bucht von Cádiz mit Rota und sechs Golfplätzen</title>
+          <rect width="550" height="620" class="sea"/><rect width="550" height="620" fill="url(#waves)"/>
+          <path d="M160.0,0.0 L140.0,18.6 L100.0,43.4 L60.0,68.2 L65.0,99.2 L85.0,130.2 L110.0,167.4 L130.0,204.6 L145.0,229.4 L170.0,231.9 L200.0,241.8 L230.0,254.2 L255.0,264.1 L275.0,279.0 L285.0,297.6 L300.0,316.2 L310.0,334.8 L330.0,353.4 L325.0,384.4 L315.0,409.2 L320.0,446.4 L310.0,483.6 L300.0,514.6 L320.0,533.2 L340.0,558.0 L370.0,595.2 L395.0,620.0 L550.0,620.0 L550.0,0.0 Z" class="land"/><path d="M195.0,326.1 L210.0,319.9 L225.0,334.8 L240.0,359.6 L260.0,384.4 L285.0,409.2 L302.0,424.1 L305.0,458.8 L295.0,489.8 L285.0,510.9 L265.0,471.2 L245.0,434.0 L225.0,396.8 L205.0,359.6 L190.0,334.8 Z" class="land"/>
+          <text x="40" y="440" class="sea-label">Atlántico</text>
+          <text x="190" y="300" class="sea-label sm" text-anchor="middle">Bahía de Cádiz</text>
+          <circle cx="63.0" cy="78.1" r="3" class="city"/><text x="55.0" y="82.1" class="city-label on-sea" text-anchor="end">Chipiona</text>
           <circle cx="150.0" cy="29.8" r="3" class="city"/><text x="158.0" y="33.8" class="city-label" text-anchor="start">Sanlúcar</text>
           <circle cx="267.0" cy="251.7" r="3" class="city"/><text x="275.0" y="255.7" class="city-label" text-anchor="start">El Puerto</text>
-          <circle cx="363.0" cy="141.4" r="3" class="city"/><text x="371.0" y="145.4" class="city-label" text-anchor="start">Jerez</text>
-          <circle cx="208.0" cy="332.3" r="3" class="city"/><text x="196.0" y="320.0" class="city-label on-sea" text-anchor="end">Cádiz</text>
+          <circle cx="363.0" cy="141.4" r="3" class="city"/><text x="355.0" y="145.4" class="city-label" text-anchor="end">Jerez</text>
+          <circle cx="208.0" cy="332.3" r="3" class="city"/><text x="200.0" y="324.3" class="city-label on-sea" text-anchor="end">Cádiz</text>
           <circle cx="310.0" cy="337.3" r="3" class="city"/><text x="318.0" y="341.3" class="city-label" text-anchor="start">Puerto Real</text>
           <circle cx="295.0" cy="417.9" r="3" class="city"/><text x="303.0" y="421.9" class="city-label" text-anchor="start">San Fernando</text>
           <circle cx="353.0" cy="477.4" r="3" class="city"/><text x="361.0" y="481.4" class="city-label" text-anchor="start">Chiclana</text>
-          <g class="course"><circle cx="238.0" cy="251.7" r="12"/><text x="238.0" y="256.2" text-anchor="middle">1</text></g>
-          <g class="course"><circle cx="102.0" cy="109.1" r="12"/><text x="102.0" y="113.6" text-anchor="middle">2</text></g>
-          <g class="course"><circle cx="375.0" cy="312.5" r="12"/><text x="375.0" y="317.0" text-anchor="middle">3</text></g>
-          <g class="course"><circle cx="405.0" cy="167.4" r="12"/><text x="405.0" y="171.9" text-anchor="middle">4</text></g>
-          <g class="course"><circle cx="465.0" cy="117.8" r="12"/><text x="465.0" y="122.3" text-anchor="middle">5</text></g>
-          <g class="course"><circle cx="355.0" cy="551.8" r="12"/><text x="355.0" y="556.3" text-anchor="middle">6</text></g>
-            <circle cx="143.0" cy="223.2" r="9" class="pulse" style="transform-origin:143.0px 223.2px"/>
-            <circle cx="143.0" cy="223.2" r="7" class="pin"/>
-            <text x="129.0" y="249.2" class="rota-label" text-anchor="end">Rota</text>
-            <g class="scale" transform="translate(410,590)"><line x1="0" y1="0" x2="111.8" y2="0"/><text x="0" y="-8">10 km</text></g>
-          </svg>
-          <figcaption>Lage der Plätze ungefähr · Entfernungen Luftlinie ab Rota</figcaption>
+          <g class="flag" transform="translate(238.0,251.7)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">1</text></g>
+          <g class="flag" transform="translate(102.0,109.1)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">2</text></g>
+          <g class="flag" transform="translate(375.0,312.5)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">3</text></g>
+          <g class="flag" transform="translate(405.0,167.4)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">4</text></g>
+          <g class="flag" transform="translate(465.0,117.8)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">5</text></g>
+          <g class="flag" transform="translate(355.0,551.8)"><ellipse cx="0" cy="0" rx="6" ry="2.5" class="cup"/><line x1="0" y1="0" x2="0" y2="-38"/><path d="M0,-38 L30,-29 L0,-20 Z"/><text x="5" y="-24.5">6</text></g>
+          <circle cx="143.0" cy="223.2" r="18" class="target"/><circle cx="143.0" cy="223.2" r="7" class="pin"/>
+          <text x="127.0" y="253.2" class="rota-label" text-anchor="end">ROTA</text>
+          <g class="scale" transform="translate(410,592)"><line x1="0" y1="0" x2="111.8" y2="0"/><line x1="0" y1="-5" x2="0" y2="5"/><line x1="111.8" y1="-5" x2="111.8" y2="5"/><text x="0" y="-10">10 km</text></g>
+        </svg>
+          <figcaption><span>Bahía de Cádiz · Fahnen = Plätze</span><span>Abb. 2</span></figcaption>
         </figure>
-        <ol class="courses">
-          <li><span class="no">1</span><div><strong>Vista Hermosa</strong><span>El Puerto de Sta. María · 9 Loch</span></div><em>≈ 9 km</em></li>
-          <li><span class="no">2</span><div><strong>Costa Ballena Ocean Golf</strong><span>Rota · 27 + 9 Loch, Links</span></div><em>≈ 11 km</em></li>
-          <li><span class="no">3</span><div><strong>Villanueva Golf</strong><span>Puerto Real · 18 Loch</span></div><em>≈ 22 km</em></li>
-          <li><span class="no">4</span><div><strong>Sherry Golf Jerez</strong><span>Jerez · 18 Loch</span></div><em>≈ 24 km</em></li>
-          <li><span class="no">5</span><div><strong>Montecastillo</strong><span>Jerez · 18 Loch</span></div><em>≈ 30 km</em></li>
-          <li><span class="no">6</span><div><strong>Novo Sancti Petri</strong><span>Chiclana · 36 Loch</span></div><em>≈ 35 km</em></li>
-        </ol>
       </div>
     </section>
-
-    <footer>
-      <p>Bis bald auf dem Platz. ¡Buen golf!</p>
-      <p class="note">Zeiten in deutscher Zeit (MEZ). Abfahrtszeit noch vorläufig.</p>
-    </footer>
   </main>
 
+  <div class="ticker" aria-hidden="true">
+    <div>
+      <span>¡Vamos a Rota!</span><span class="o">✺</span><span>06.–20.03.2027</span><span class="o">✺</span><span>Costa de la Luz</span><span class="o">✺</span><span>Zwei Flights</span><span class="o">✺</span><span>Kein Name, aber ein Plan</span><span class="o">✺</span>
+      <span>¡Vamos a Rota!</span><span class="o">✺</span><span>06.–20.03.2027</span><span class="o">✺</span><span>Costa de la Luz</span><span class="o">✺</span><span>Zwei Flights</span><span class="o">✺</span><span>Kein Name, aber ein Plan</span><span class="o">✺</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p class="big">Buen golf.</p>
+      <div class="row"><span>Alle Zeiten in MEZ · Abflugzeit vorläufig</span><span>Rota · Cádiz · España</span></div>
+    </div>
+  </footer>
+
   <script>
-    // Abreise: 6. März 2027, 15:00 MEZ (UTC+1)
+    // Abflug: Samstag, 6. März 2027, ca. 15:00 MEZ (UTC+1)
     const DEPARTURE = new Date("2027-03-06T15:00:00+01:00");
     const GROUP2 = new Date("2027-03-13T15:00:00+01:00");
     const RETURN = new Date("2027-03-20T15:00:00+01:00");
-    // Startpunkt für den Fortschrittsbalken
-    const START = new Date("2026-11-21T00:00:00+01:00");
+    const START = new Date("2026-11-21T00:00:00+01:00"); // Abschlag des Fortschrittsbalkens
 
     const $ = (id) => document.getElementById(id);
     const pad = (n) => String(n).padStart(2, "0");
-
-    function split(ms) {
+    const split = (ms) => {
       const t = Math.max(0, Math.floor(ms / 1000));
       return { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
-    }
-
-    function groupText(target, end, now) {
-      if (now >= end) return "Erledigt – hoffentlich mit Birdies 🐦";
-      if (now >= target) return "Läuft gerade! ⛳";
-      const { d, h } = split(target - now);
-      return d > 0 ? `Noch ${d} ${d === 1 ? "Tag" : "Tage"} und ${h} Std.` : `Noch ${h} Std. – Koffer packen!`;
-    }
+    };
+    const status = (from, to, now) => {
+      if (now >= to) return "Gespielt";
+      if (now >= from) return "Läuft";
+      return "T – " + split(from - now).d + " Tage";
+    };
 
     function tick() {
       const now = new Date();
       const diff = DEPARTURE - now;
-
       if (diff <= 0) {
         document.body.classList.add("is-live");
+        document.title = "Rota 2027 – ¡vamos!";
       } else {
         const { d, h, m, s } = split(diff);
         $("d").textContent = d;
+        $("dl").textContent = d === 1 ? "Tag" : "Tage";
         $("h").textContent = pad(h);
         $("m").textContent = pad(m);
         $("s").textContent = pad(s);
+        document.title = `Noch ${d} ${d === 1 ? "Tag" : "Tage"} · Rota 2027`;
       }
-
-      const pct = Math.min(100, Math.max(0, ((now - START) / (DEPARTURE - START)) * 100));
-      $("fill").style.width = pct + "%";
-      $("ball").style.left = pct + "%";
-      $("pct").textContent = pct.toFixed(pct < 10 ? 1 : 0) + " %";
-
-      $("g1").textContent = groupText(DEPARTURE, GROUP2, now);
-      $("g2").textContent = groupText(GROUP2, RETURN, now);
+      const pct = Math.min(100, Math.max(0, (now - START) / (DEPARTURE - START) * 100));
+      $("gball").style.left = pct + "%";
+      $("pct").textContent = Math.floor(pct) + " % gespielt";
+      $("st1").textContent = status(DEPARTURE, GROUP2, now);
+      $("st2").textContent = status(GROUP2, RETURN, now);
     }
-
     tick();
     setInterval(tick, 1000);
   </script>
