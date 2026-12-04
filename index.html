@@ -198,12 +198,35 @@
     .map .flight { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
     .map .flight-label { fill: var(--sun); font-size: 13px; font-weight: 600; }
     .map .pin { fill: var(--terracotta); stroke: #fff; stroke-width: 2.5; }
-    .map .pulse { fill: none; stroke: var(--terracotta); stroke-width: 2; transform-origin: 145.6px 409.8px; animation: pulse 2s ease-out infinite; }
+    .map .pulse { fill: none; stroke: var(--terracotta); stroke-width: 2; transform-origin: 145.6px 409.8px; transform-box: view-box; animation: pulse 2s ease-out infinite; }
     .map .callout { stroke: #fffaf0; stroke-width: 1.5; }
     .map .rota-label { fill: #fffaf0; font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 800; }
     .map .rota-sub { fill: rgba(255,250,240,.75); font-size: 12px; }
     .map figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 10px; }
     @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+
+    .golf { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+    .golf .map { margin: 0; }
+    .map .sea-label.small { font-size: 12px; }
+    .map .city-label.on-sea { fill: #fffaf0; }
+    .map .course circle { fill: var(--green-600); stroke: #fffaf0; stroke-width: 2.5; }
+    .map .course text { fill: #fffaf0; font-size: 13px; font-weight: 700; }
+    .map .scale line { stroke: #5b4a2f; stroke-width: 3; }
+    .map .scale text { fill: #5b4a2f; font-size: 12px; }
+    .map.detail .rota-label { font-size: 22px; }
+    .courses { list-style: none; display: grid; gap: 10px; }
+    .courses li {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 12px 16px;
+    }
+    .courses .no {
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--green-600); border: 2px solid var(--white); font-weight: 700; font-size: .85rem;
+    }
+    .courses strong { display: block; font-weight: 600; }
+    .courses div span { color: var(--muted); font-size: .85rem; }
+    .courses em { font-style: normal; color: var(--sun); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     @media (max-width: 640px) {
       .wrap { padding-top: 32px; }
@@ -212,6 +235,7 @@
       .label { font-size: .62rem; letter-spacing: .08em; }
       .groups { grid-template-columns: 1fr; }
       .facts { grid-template-columns: 1fr; gap: 0; }
+      .golf { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .fill, .ball { transition: none; }
@@ -302,6 +326,49 @@
         <div class="fact"><div class="icon">📍</div><div class="value">Rota, Cádiz</div><div class="desc">Atlantikküste Andalusiens</div></div>
         <div class="fact"><div class="icon">🏌️</div><div class="value">Trainingsreise</div><div class="desc">Schwung schärfen, Runden spielen</div></div>
         <div class="fact"><div class="icon">☀️</div><div class="value">~ 19 °C</div><div class="desc">typisches Tageshoch im März</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Golfplätze in der Nähe</h2>
+      <div class="golf">
+        <figure class="map detail">
+          <svg viewBox="0 0 550 620" role="img" aria-labelledby="golf-map-title">
+            <title id="golf-map-title">Detailkarte der Bucht von Cádiz mit Rota und nummerierten Golfplätzen</title>
+            <rect width="550" height="620" class="sea"/>
+            <path d="M160.0,0.0 L140.0,18.6 L100.0,43.4 L60.0,68.2 L65.0,99.2 L85.0,130.2 L110.0,167.4 L130.0,204.6 L145.0,229.4 L170.0,231.9 L200.0,241.8 L230.0,254.2 L255.0,264.1 L275.0,279.0 L285.0,297.6 L300.0,316.2 L310.0,334.8 L330.0,353.4 L325.0,384.4 L315.0,409.2 L320.0,446.4 L310.0,483.6 L300.0,514.6 L320.0,533.2 L340.0,558.0 L370.0,595.2 L395.0,620.0 L550.0,620.0 L550.0,0.0 Z" class="land"/>
+            <path d="M195.0,326.1 L210.0,319.9 L225.0,334.8 L240.0,359.6 L260.0,384.4 L285.0,409.2 L302.0,424.1 L305.0,458.8 L295.0,489.8 L285.0,510.9 L265.0,471.2 L245.0,434.0 L225.0,396.8 L205.0,359.6 L190.0,334.8 Z" class="land"/>
+            <text x="40" y="420" class="sea-label">Atlantik</text>
+            <text x="190" y="300" class="sea-label small" text-anchor="middle">Bucht von Cádiz</text>
+          <circle cx="63.0" cy="78.1" r="3" class="city"/><text x="71.0" y="82.1" class="city-label" text-anchor="start">Chipiona</text>
+          <circle cx="150.0" cy="29.8" r="3" class="city"/><text x="158.0" y="33.8" class="city-label" text-anchor="start">Sanlúcar</text>
+          <circle cx="267.0" cy="251.7" r="3" class="city"/><text x="275.0" y="255.7" class="city-label" text-anchor="start">El Puerto</text>
+          <circle cx="363.0" cy="141.4" r="3" class="city"/><text x="371.0" y="145.4" class="city-label" text-anchor="start">Jerez</text>
+          <circle cx="208.0" cy="332.3" r="3" class="city"/><text x="196.0" y="320.0" class="city-label on-sea" text-anchor="end">Cádiz</text>
+          <circle cx="310.0" cy="337.3" r="3" class="city"/><text x="318.0" y="341.3" class="city-label" text-anchor="start">Puerto Real</text>
+          <circle cx="295.0" cy="417.9" r="3" class="city"/><text x="303.0" y="421.9" class="city-label" text-anchor="start">San Fernando</text>
+          <circle cx="353.0" cy="477.4" r="3" class="city"/><text x="361.0" y="481.4" class="city-label" text-anchor="start">Chiclana</text>
+          <g class="course"><circle cx="238.0" cy="251.7" r="12"/><text x="238.0" y="256.2" text-anchor="middle">1</text></g>
+          <g class="course"><circle cx="102.0" cy="109.1" r="12"/><text x="102.0" y="113.6" text-anchor="middle">2</text></g>
+          <g class="course"><circle cx="375.0" cy="312.5" r="12"/><text x="375.0" y="317.0" text-anchor="middle">3</text></g>
+          <g class="course"><circle cx="405.0" cy="167.4" r="12"/><text x="405.0" y="171.9" text-anchor="middle">4</text></g>
+          <g class="course"><circle cx="465.0" cy="117.8" r="12"/><text x="465.0" y="122.3" text-anchor="middle">5</text></g>
+          <g class="course"><circle cx="355.0" cy="551.8" r="12"/><text x="355.0" y="556.3" text-anchor="middle">6</text></g>
+            <circle cx="143.0" cy="223.2" r="9" class="pulse" style="transform-origin:143.0px 223.2px"/>
+            <circle cx="143.0" cy="223.2" r="7" class="pin"/>
+            <text x="129.0" y="249.2" class="rota-label" text-anchor="end">Rota</text>
+            <g class="scale" transform="translate(410,590)"><line x1="0" y1="0" x2="111.8" y2="0"/><text x="0" y="-8">10 km</text></g>
+          </svg>
+          <figcaption>Lage der Plätze ungefähr · Entfernungen Luftlinie ab Rota</figcaption>
+        </figure>
+        <ol class="courses">
+          <li><span class="no">1</span><div><strong>Vista Hermosa</strong><span>El Puerto de Sta. María · 9 Loch</span></div><em>≈ 9 km</em></li>
+          <li><span class="no">2</span><div><strong>Costa Ballena Ocean Golf</strong><span>Rota · 27 + 9 Loch, Links</span></div><em>≈ 11 km</em></li>
+          <li><span class="no">3</span><div><strong>Villanueva Golf</strong><span>Puerto Real · 18 Loch</span></div><em>≈ 22 km</em></li>
+          <li><span class="no">4</span><div><strong>Sherry Golf Jerez</strong><span>Jerez · 18 Loch</span></div><em>≈ 24 km</em></li>
+          <li><span class="no">5</span><div><strong>Montecastillo</strong><span>Jerez · 18 Loch</span></div><em>≈ 30 km</em></li>
+          <li><span class="no">6</span><div><strong>Novo Sancti Petri</strong><span>Chiclana · 36 Loch</span></div><em>≈ 35 km</em></li>
+        </ol>
       </div>
     </section>
 
